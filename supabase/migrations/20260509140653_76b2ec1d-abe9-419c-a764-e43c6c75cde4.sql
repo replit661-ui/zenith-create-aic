@@ -1,0 +1,2 @@
+ALTER TABLE public.chat_messages ADD COLUMN IF NOT EXISTS channel text NOT NULL DEFAULT 'chat';
+CREATE INDEX IF NOT EXISTS idx_chat_messages_channel ON public.chat_messages(project_id, channel, created_at);
